@@ -48,17 +48,17 @@ func GetDashboardReport(c *gin.Context) {
 
 	// Total Products
 	g.Go(func() error {
-		return database.DB.Table("products").Where("deleted_at IS NULL").Count(&report.TotalProducts).Error
+		return database.DB.Table("products").Count(&report.TotalProducts).Error
 	})
 
 	// Total Stock
 	g.Go(func() error {
-		return database.DB.Table("products").Where("deleted_at IS NULL").Select("COALESCE(SUM(stock_quantity), 0)").Scan(&report.TotalStock).Error
+		return database.DB.Table("products").Select("COALESCE(SUM(stock_quantity), 0)").Scan(&report.TotalStock).Error
 	})
 
 	// Average Price
 	g.Go(func() error {
-		return database.DB.Table("products").Where("deleted_at IS NULL").Select("COALESCE(AVG(price), 0)").Scan(&report.AveragePrice).Error
+		return database.DB.Table("products").Select("COALESCE(AVG(price), 0)").Scan(&report.AveragePrice).Error
 	})
 
 	// Wait for all aggregations to finish
